@@ -86,39 +86,48 @@ export default function Projects({ isLight }: ProjectsProps) {
 
   useEffect(() => {
     const projectList = projectListRef.current;
-    if (!projectList || typeof IntersectionObserver === "undefined") return;
+    if (!projectList) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const enteringProjects = entries.filter((entry) => entry.isIntersecting);
-        if (enteringProjects.length === 0) return;
-
-        const viewportCenter = window.innerHeight / 2;
-        const mostCentered = enteringProjects.reduce((closest, entry) => {
-          const distance = Math.abs(
-            entry.boundingClientRect.top +
-              entry.boundingClientRect.height / 2 -
-              viewportCenter,
-          );
-          const closestDistance = Math.abs(
-            closest.boundingClientRect.top +
-              closest.boundingClientRect.height / 2 -
-              viewportCenter,
-          );
-          return distance < closestDistance ? entry : closest;
-        });
-
-        const index = Number(mostCentered.target.getAttribute("data-project-index"));
-        if (Number.isInteger(index)) setActiveProject(index);
-      },
-      { rootMargin: "-30% 0px -30% 0px", threshold: 0 },
+    const projectCards = Array.from(
+      projectList.querySelectorAll<HTMLElement>("[data-project-index]"),
     );
+    let frame = 0;
 
-    projectList
-      .querySelectorAll<HTMLElement>("[data-project-index]")
-      .forEach((project) => observer.observe(project));
+    const updateActiveProject = () => {
+      frame = 0;
+      const viewportCenter = window.innerHeight / 2;
+      let closestIndex = -1;
+      let closestDistance = Number.POSITIVE_INFINITY;
 
-    return () => observer.disconnect();
+      for (const project of projectCards) {
+        const rect = project.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(cardCenter - viewportCenter);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = Number(project.dataset.projectIndex);
+        }
+      }
+
+      if (Number.isInteger(closestIndex) && closestIndex >= 0) {
+        setActiveProject(closestIndex);
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveProject);
+    };
+
+    updateActiveProject();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -211,7 +220,7 @@ export default function Projects({ isLight }: ProjectsProps) {
                   isLight ? "border-black/10" : "border-white/[0.08]"
                 }`}
               >
-                <div className="grid gap-8 py-10 md:grid-cols-[70px_1fr_auto] md:items-start md:py-14">
+                <div className="grid gap-8 px-4 py-12 sm:px-6 md:grid-cols-[70px_1fr_auto] md:items-start md:px-8 md:py-16">
                   {/* NUMBER */}
                   <div
                     className={`text-xs tracking-[0.2em] transition-colors duration-300 ${
