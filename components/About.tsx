@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   Code2,
-  Database,
   GraduationCap,
   Layers3,
   Server,
@@ -130,7 +129,7 @@ export default function About({ isLight }: AboutProps) {
   return (
     <section
       id="about"
-      className={`relative overflow-hidden px-6 py-32 md:px-10 md:py-40 lg:px-16 ${
+      className={`relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28 md:px-10 md:py-36 lg:px-16 lg:py-40 ${
         isLight ? "text-neutral-950" : "text-white"
       }`}
     >
@@ -144,11 +143,11 @@ export default function About({ isLight }: AboutProps) {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
           variants={reveal}
-          className="mb-24"
+          className="mb-16 sm:mb-20 lg:mb-24"
         >
           <div
             className={`mb-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] ${
-              isLight ? "text-neutral-500" : "text-neutral-500"
+              isLight ? "text-neutral-700" : "text-neutral-300"
             }`}
           >
             <span
@@ -162,14 +161,14 @@ export default function About({ isLight }: AboutProps) {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
             <h2
-              className={`max-w-5xl text-6xl font-medium leading-[0.9] tracking-[-0.055em] md:text-8xl lg:text-[9rem] ${
+              className={`max-w-5xl text-[clamp(3.25rem,11vw,9rem)] font-medium leading-[0.9] tracking-[-0.055em] md:text-8xl lg:text-[9rem] ${
                 isLight ? "text-neutral-950" : "text-white"
               }`}
             >
               Building
               <br />
               <span
-                className={isLight ? "text-neutral-300" : "text-neutral-700"}
+                className={isLight ? "text-indigo-500" : "text-indigo-300"}
               >
                 end-to-end.
               </span>
@@ -177,7 +176,7 @@ export default function About({ isLight }: AboutProps) {
 
             <p
               className={`max-w-md text-sm leading-7 md:text-base ${
-                isLight ? "text-neutral-500" : "text-neutral-500"
+                isLight ? "text-neutral-700" : "text-neutral-300"
               }`}
             >
               Full-stack engineering focused on building reliable, scalable and
@@ -201,7 +200,7 @@ export default function About({ isLight }: AboutProps) {
         >
           <div
             className={`text-xs uppercase tracking-[0.25em] ${
-              isLight ? "text-neutral-400" : "text-neutral-600"
+              isLight ? "text-neutral-600" : "text-neutral-300"
             }`}
           >
             About me
@@ -258,7 +257,7 @@ export default function About({ isLight }: AboutProps) {
             <div className="grid gap-10 md:grid-cols-[0.22fr_1fr_auto] md:items-center">
               <div
                 className={`flex items-center gap-3 text-xs uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 <BriefcaseBusiness size={15} strokeWidth={1.5} />
@@ -278,7 +277,7 @@ export default function About({ isLight }: AboutProps) {
 
                   <span
                     className={`text-sm ${
-                      isLight ? "text-neutral-400" : "text-neutral-600"
+                      isLight ? "text-neutral-600" : "text-neutral-300"
                     }`}
                   >
                     Full Stack (MERN)
@@ -287,7 +286,7 @@ export default function About({ isLight }: AboutProps) {
 
                 <p
                   className={`mt-3 text-sm ${
-                    isLight ? "text-neutral-500" : "text-neutral-400"
+                    isLight ? "text-neutral-700" : "text-neutral-300"
                   }`}
                 >
                   Sileo Technologies Pvt. Ltd. · Lucknow, UP
@@ -298,7 +297,7 @@ export default function About({ isLight }: AboutProps) {
                 <div>
                   <p
                     className={`text-xs uppercase tracking-[0.2em] ${
-                      isLight ? "text-neutral-400" : "text-neutral-600"
+                      isLight ? "text-neutral-600" : "text-neutral-300"
                     }`}
                   >
                     06/2025 — Present
@@ -313,7 +312,7 @@ export default function About({ isLight }: AboutProps) {
 
                     <span
                       className={`text-xs uppercase tracking-[0.16em] ${
-                        isLight ? "text-neutral-500" : "text-neutral-500"
+                        isLight ? "text-neutral-700" : "text-neutral-300"
                       }`}
                     >
                       Production
@@ -325,7 +324,7 @@ export default function About({ isLight }: AboutProps) {
                   size={20}
                   strokeWidth={1.3}
                   className={`transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 ${
-                    isLight ? "text-neutral-400" : "text-neutral-600"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 />
               </div>
@@ -347,7 +346,7 @@ export default function About({ isLight }: AboutProps) {
           <motion.div variants={reveal} className="mb-12">
             <p
               className={`mb-4 text-xs uppercase tracking-[0.25em] ${
-                isLight ? "text-neutral-400" : "text-neutral-600"
+                isLight ? "text-neutral-600" : "text-neutral-300"
               }`}
             >
               What I build
@@ -387,7 +386,7 @@ export default function About({ isLight }: AboutProps) {
               >
                 <span
                   className={`text-[10px] tracking-[0.15em] ${
-                    isLight ? "text-neutral-300" : "text-neutral-700"
+                    isLight ? "text-indigo-500" : "text-indigo-300"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -423,7 +422,7 @@ export default function About({ isLight }: AboutProps) {
             <div className="py-12 lg:border-r lg:pr-12">
               <p
                 className={`text-xs uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Engineering
@@ -431,7 +430,7 @@ export default function About({ isLight }: AboutProps) {
 
               <p
                 className={`mt-8 max-w-xs text-sm leading-7 ${
-                  isLight ? "text-neutral-500" : "text-neutral-500"
+                  isLight ? "text-neutral-700" : "text-neutral-300"
                 }`}
               >
                 The way I approach engineering — from interface design to
@@ -585,7 +584,7 @@ export default function About({ isLight }: AboutProps) {
             <div>
               <div
                 className={`flex items-center gap-3 text-xs uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 <GraduationCap size={15} strokeWidth={1.5} />
@@ -600,7 +599,7 @@ export default function About({ isLight }: AboutProps) {
                 <div>
                   <p
                     className={`mb-4 text-xs uppercase tracking-[0.2em] ${
-                      isLight ? "text-neutral-400" : "text-neutral-600"
+                      isLight ? "text-neutral-600" : "text-neutral-300"
                     }`}
                   >
                     B.Tech
@@ -616,7 +615,7 @@ export default function About({ isLight }: AboutProps) {
 
                   <p
                     className={`mt-5 max-w-xl text-sm leading-7 md:text-base ${
-                      isLight ? "text-neutral-500" : "text-neutral-400"
+                      isLight ? "text-neutral-700" : "text-neutral-300"
                     }`}
                   >
                     Babu Banarasi Das Northern India Institute of Technology
@@ -630,7 +629,7 @@ export default function About({ isLight }: AboutProps) {
                   <div className="md:text-right">
                     <p
                       className={`text-xs uppercase tracking-[0.18em] ${
-                        isLight ? "text-neutral-400" : "text-neutral-600"
+                        isLight ? "text-neutral-600" : "text-neutral-300"
                       }`}
                     >
                       Duration
@@ -648,7 +647,7 @@ export default function About({ isLight }: AboutProps) {
                   <div className="md:text-right">
                     <p
                       className={`text-xs uppercase tracking-[0.18em] ${
-                        isLight ? "text-neutral-400" : "text-neutral-600"
+                        isLight ? "text-neutral-600" : "text-neutral-300"
                       }`}
                     >
                       Result
@@ -666,7 +665,7 @@ export default function About({ isLight }: AboutProps) {
                   <div className="md:text-right">
                     <p
                       className={`text-xs uppercase tracking-[0.18em] ${
-                        isLight ? "text-neutral-400" : "text-neutral-600"
+                        isLight ? "text-neutral-600" : "text-neutral-300"
                       }`}
                     >
                       Location
@@ -704,7 +703,7 @@ export default function About({ isLight }: AboutProps) {
             <div>
               <p
                 className={`text-xs uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Technology
@@ -738,7 +737,7 @@ export default function About({ isLight }: AboutProps) {
                     <div className="flex items-center gap-6">
                       <span
                         className={`w-6 text-xs ${
-                          isLight ? "text-neutral-300" : "text-neutral-700"
+                          isLight ? "text-indigo-500" : "text-indigo-300"
                         }`}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -785,7 +784,7 @@ export default function About({ isLight }: AboutProps) {
           <div className="grid gap-8 md:grid-cols-[0.22fr_1fr] md:items-center">
             <p
               className={`text-xs uppercase tracking-[0.25em] ${
-                isLight ? "text-neutral-400" : "text-neutral-600"
+                isLight ? "text-neutral-600" : "text-neutral-300"
               }`}
             >
               Developer tools
@@ -823,7 +822,7 @@ export default function About({ isLight }: AboutProps) {
             <div>
               <p
                 className={`mb-6 text-xs uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Approach

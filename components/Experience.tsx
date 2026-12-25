@@ -95,7 +95,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
       ref={sectionRef}
       id="experience"
       onMouseMove={handleMouseMove}
-      className={`relative overflow-hidden px-6 py-32 md:px-10 md:py-40 lg:px-16 ${
+      className={`relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28 md:px-10 md:py-36 lg:px-16 lg:py-40 ${
         isLight ? "text-neutral-950" : "text-white"
       }`}
     >
@@ -175,7 +175,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
         >
           <div
             className={`mb-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] ${
-              isLight ? "text-neutral-500" : "text-neutral-500"
+              isLight ? "text-neutral-700" : "text-neutral-300"
             }`}
           >
             <span
@@ -189,14 +189,14 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_0.45fr] lg:items-end">
             <h2
-              className={`max-w-5xl text-6xl font-medium leading-[0.9] tracking-[-0.055em] md:text-8xl lg:text-[8rem] ${
+              className={`max-w-5xl text-[clamp(3.25rem,11vw,8rem)] font-medium leading-[0.9] tracking-[-0.055em] md:text-8xl lg:text-[8rem] ${
                 isLight ? "text-neutral-950" : "text-white"
               }`}
             >
               Building through
               <br />
               <span
-                className={isLight ? "text-neutral-300" : "text-neutral-700"}
+                className={isLight ? "text-indigo-500" : "text-indigo-300"}
               >
                 real-world work.
               </span>
@@ -204,7 +204,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
             <p
               className={`max-w-sm text-sm leading-7 md:text-base ${
-                isLight ? "text-neutral-500" : "text-neutral-500"
+                isLight ? "text-neutral-700" : "text-neutral-300"
               }`}
             >
               Turning requirements into production-ready systems, interfaces,
@@ -220,7 +220,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
         <div className="relative">
           {/* Timeline line */}
           <div
-            className={`absolute bottom-0 left-[6px] top-0 w-px md:left-[170px] ${
+            className={`absolute bottom-0 left-[6px] top-0 w-px lg:left-[170px] ${
               isLight ? "bg-black/10" : "bg-white/[0.08]"
             }`}
           />
@@ -234,7 +234,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
               duration: 1.8,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute left-[6px] top-0 w-px bg-emerald-400/40 md:left-[170px]"
+            className="absolute left-[6px] top-0 w-px bg-emerald-400/40 lg:left-[170px]"
           />
 
           <motion.article
@@ -245,13 +245,13 @@ export default function Experience({ isLight }: { isLight: boolean }) {
               duration: 0.8,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative grid gap-10 pl-10 md:grid-cols-[120px_1fr] md:gap-20 md:pl-[210px]"
+            className="relative grid gap-10 pl-10 lg:grid-cols-[120px_1fr] lg:gap-20 lg:pl-[210px]"
           >
             {/* =================================================
                 TIMELINE DOT
             ================================================= */}
 
-            <div className="absolute left-0 top-1.5 md:left-[164px]">
+            <div className="absolute left-0 top-1.5 lg:left-[164px]">
               <motion.div
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
@@ -264,7 +264,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                 className={`relative flex h-[13px] w-[13px] items-center justify-center rounded-full border ${
                   isLight
                     ? "border-emerald-500/30 bg-white"
-                    : "border-emerald-400/30 bg-[#050505]"
+                    : "border-emerald-400/30 bg-[#0b1020]"
                 }`}
               >
                 <motion.span
@@ -353,7 +353,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                   <div>
                     <div
                       className={`mb-3 flex items-center gap-3 text-xs uppercase tracking-[0.2em] ${
-                        isLight ? "text-neutral-400" : "text-neutral-600"
+                        isLight ? "text-neutral-600" : "text-neutral-300"
                       }`}
                     >
                       <BriefcaseBusiness size={14} strokeWidth={1.5} />
@@ -371,7 +371,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
                     <p
                       className={`mt-4 text-base md:text-lg ${
-                        isLight ? "text-neutral-500" : "text-neutral-400"
+                        isLight ? "text-neutral-700" : "text-neutral-300"
                       }`}
                     >
                       {experience.company}
@@ -398,7 +398,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                 {/* Description */}
                 <p
                   className={`mt-8 max-w-3xl text-sm leading-8 md:text-base ${
-                    isLight ? "text-neutral-500" : "text-neutral-400"
+                    isLight ? "text-neutral-700" : "text-neutral-300"
                   }`}
                 >
                   {experience.description}
@@ -421,7 +421,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
               >
                 <div
                   className={`mb-6 text-[10px] uppercase tracking-[0.25em] ${
-                    isLight ? "text-neutral-400" : "text-neutral-600"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   What I worked on
@@ -525,7 +525,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
               <div className="mt-12">
                 <div
                   className={`mb-5 text-[10px] uppercase tracking-[0.25em] ${
-                    isLight ? "text-neutral-400" : "text-neutral-600"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   Technologies
@@ -595,7 +595,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
               <span
                 className={`text-xs uppercase tracking-[0.2em] ${
-                  isLight ? "text-neutral-500" : "text-neutral-500"
+                  isLight ? "text-neutral-700" : "text-neutral-300"
                 }`}
               >
                 Currently building in production
@@ -604,7 +604,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
             <span
               className={`text-xs uppercase tracking-[0.2em] ${
-                isLight ? "text-neutral-400" : "text-neutral-600"
+                isLight ? "text-neutral-600" : "text-neutral-300"
               }`}
             >
               Lucknow, UP

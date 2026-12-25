@@ -1,5 +1,24 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Contact form email
+
+The contact form sends submissions through the `/api/contact` route using Gmail SMTP. Configure these environment variables for local development and in the production hosting environment:
+
+- `GMAIL_USER`: the Gmail account that will send messages.
+- `GMAIL_APP_PASSWORD`: a Google app password for that account. The route removes spaces automatically.
+- `CONTACT_TO_EMAIL`: optional recipient; defaults to `akshaymathur2003@gmail.com`.
+
+### Create a Gmail app password
+
+1. Sign in to the Google account you want the contact form to send from.
+2. Open [Google Account Security](https://myaccount.google.com/security) and turn on **2-Step Verification** if it is not already on.
+3. Open [App passwords](https://myaccount.google.com/apppasswords), sign in again if prompted, and create one named `Portfolio contact form`.
+4. Copy the 16-character password Google shows. It is displayed once; store it securely.
+
+If **App passwords** is unavailable, the account may be managed by an organization or have a security setting that does not allow app passwords.
+
+For local development, copy `.env.example` to `.env.local` and replace the example Gmail and app password with your values. In Vercel, open the project settings, add the same variables under **Environment Variables**, and select the environments you use. Redeploy after saving them. Never commit `.env.local` or share the app password.
+
 ## Getting Started
 
 First, run the development server:

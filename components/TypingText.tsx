@@ -22,7 +22,7 @@ export default function TypingText({
 }: TypingTextProps) {
   const [displayedText, setDisplayedText] = useState("");
   const [started, setStarted] = useState(false);
-  const [completed, setCompleted] = useState(false);
+  const completed = displayedText.length >= text.length;
 
   useEffect(() => {
     const startTimer = setTimeout(() => {
@@ -35,14 +35,10 @@ export default function TypingText({
   useEffect(() => {
     if (!started || completed) return;
 
-    if (displayedText.length >= text.length) {
-      setCompleted(true);
-      onComplete?.();
-      return;
-    }
-
     const timer = setTimeout(() => {
-      setDisplayedText(text.slice(0, displayedText.length + 1));
+      const nextText = text.slice(0, displayedText.length + 1);
+      setDisplayedText(nextText);
+      if (nextText.length >= text.length) onComplete?.();
     }, speed);
 
     return () => clearTimeout(timer);

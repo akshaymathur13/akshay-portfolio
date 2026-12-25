@@ -33,6 +33,8 @@ export default function Contact({ isLight }: ContactProps) {
 
   const [copied, setCopied] = useState<CopiedType>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
   /* =========================================================
@@ -85,14 +87,37 @@ export default function Contact({ isLight }: ContactProps) {
      FORM
   ========================================================= */
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setSending(true);
+    setSubmitError(null);
 
-    setSubmitted(true);
+    const form = event.currentTarget;
 
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 3500);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result: { error?: string } = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error ?? "Your message could not be sent. Please try again.");
+      }
+
+      form.reset();
+      setSubmitted(true);
+      setTimeout(() => setSubmitted(false), 3500);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Your message could not be sent. Please try again.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -100,7 +125,7 @@ export default function Contact({ isLight }: ContactProps) {
       ref={sectionRef}
       id="contact"
       onMouseMove={handleMouseMove}
-      className={`relative overflow-hidden px-6 py-32 md:px-10 md:py-40 lg:px-16 ${
+      className={`relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28 md:px-10 md:py-36 lg:px-16 lg:py-40 ${
         isLight ? "text-neutral-950" : "text-white"
       }`}
     >
@@ -180,7 +205,7 @@ export default function Contact({ isLight }: ContactProps) {
         >
           <div
             className={`mb-8 flex items-center gap-3 text-xs uppercase tracking-[0.3em] ${
-              isLight ? "text-neutral-500" : "text-neutral-500"
+              isLight ? "text-neutral-700" : "text-neutral-300"
             }`}
           >
             <span
@@ -194,14 +219,14 @@ export default function Contact({ isLight }: ContactProps) {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_0.4fr] lg:items-end">
             <h2
-              className={`max-w-5xl text-6xl font-medium leading-[0.88] tracking-[-0.06em] md:text-8xl lg:text-[8rem] ${
+              className={`max-w-5xl text-[clamp(3.25rem,11vw,8rem)] font-medium leading-[0.88] tracking-[-0.06em] md:text-8xl lg:text-[8rem] ${
                 isLight ? "text-neutral-950" : "text-white"
               }`}
             >
               Let&apos;s build
               <br />
               <span
-                className={isLight ? "text-neutral-300" : "text-neutral-700"}
+                className={isLight ? "text-indigo-500" : "text-indigo-300"}
               >
                 something.
               </span>
@@ -209,7 +234,7 @@ export default function Contact({ isLight }: ContactProps) {
 
             <p
               className={`max-w-sm text-sm leading-7 md:text-base ${
-                isLight ? "text-neutral-500" : "text-neutral-500"
+                isLight ? "text-neutral-700" : "text-neutral-300"
               }`}
             >
               Have an idea, opportunity, or product that needs building?
@@ -244,12 +269,12 @@ export default function Contact({ isLight }: ContactProps) {
               <Mail
                 size={18}
                 strokeWidth={1.4}
-                className={isLight ? "text-neutral-400" : "text-neutral-600"}
+                className={isLight ? "text-neutral-600" : "text-neutral-300"}
               />
 
               <span
                 className={`text-xs uppercase tracking-[0.22em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Email
@@ -259,7 +284,7 @@ export default function Contact({ isLight }: ContactProps) {
             <div className="flex items-center gap-4 md:gap-7">
               <a
                 href={`mailto:${email}`}
-                className={`break-all text-lg font-medium tracking-[-0.025em] transition-transform duration-300 group-hover:translate-x-1 md:text-2xl ${
+                className={`max-w-full break-all text-lg font-medium tracking-[-0.025em] transition-transform duration-300 group-hover:translate-x-1 md:text-2xl ${
                   isLight ? "text-neutral-900" : "text-white"
                 }`}
               >
@@ -285,7 +310,7 @@ export default function Contact({ isLight }: ContactProps) {
                 size={19}
                 strokeWidth={1.3}
                 className={`hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 md:block ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               />
             </div>
@@ -297,12 +322,12 @@ export default function Contact({ isLight }: ContactProps) {
               <Phone
                 size={18}
                 strokeWidth={1.4}
-                className={isLight ? "text-neutral-400" : "text-neutral-600"}
+                className={isLight ? "text-neutral-600" : "text-neutral-300"}
               />
 
               <span
                 className={`text-xs uppercase tracking-[0.22em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Phone
@@ -338,7 +363,7 @@ export default function Contact({ isLight }: ContactProps) {
                 size={19}
                 strokeWidth={1.3}
                 className={`hidden transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 md:block ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               />
             </div>
@@ -364,7 +389,7 @@ export default function Contact({ isLight }: ContactProps) {
             <div>
               <p
                 className={`text-xs uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Send a message
@@ -382,7 +407,7 @@ export default function Contact({ isLight }: ContactProps) {
 
               <p
                 className={`mt-6 max-w-xs text-sm leading-7 ${
-                  isLight ? "text-neutral-500" : "text-neutral-500"
+                  isLight ? "text-neutral-700" : "text-neutral-300"
                 }`}
               >
                 Tell me what you&apos;re working on and I&apos;ll get back to
@@ -407,7 +432,7 @@ export default function Contact({ isLight }: ContactProps) {
 
                 <span
                   className={`text-[10px] uppercase tracking-[0.2em] ${
-                    isLight ? "text-neutral-400" : "text-neutral-600"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   Open to opportunities
@@ -448,6 +473,7 @@ export default function Contact({ isLight }: ContactProps) {
                   name="name"
                   type="text"
                   required
+                  maxLength={120}
                   placeholder="Your name"
                   onFocus={() => setFocusedField("name")}
                   onBlur={() => setFocusedField(null)}
@@ -495,6 +521,7 @@ export default function Contact({ isLight }: ContactProps) {
                   name="email"
                   type="email"
                   required
+                  maxLength={254}
                   placeholder="you@example.com"
                   onFocus={() => setFocusedField("email")}
                   onBlur={() => setFocusedField(null)}
@@ -542,6 +569,7 @@ export default function Contact({ isLight }: ContactProps) {
                   name="message"
                   required
                   rows={5}
+                  maxLength={5000}
                   placeholder="Tell me about your project, opportunity, or idea..."
                   onFocus={() => setFocusedField("message")}
                   onBlur={() => setFocusedField(null)}
@@ -567,7 +595,7 @@ export default function Contact({ isLight }: ContactProps) {
               <div className="flex flex-col gap-6 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <p
                   className={`text-xs leading-6 ${
-                    isLight ? "text-neutral-400" : "text-neutral-600"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   I&apos;ll get back to you as soon as possible.
@@ -575,16 +603,20 @@ export default function Contact({ isLight }: ContactProps) {
 
                 <motion.button
                   type="submit"
-                  disabled={submitted}
+                  disabled={sending || submitted}
                   whileHover={{
-                    scale: submitted ? 1 : 1.02,
+                    scale: sending || submitted ? 1 : 1.02,
                   }}
                   whileTap={{
-                    scale: submitted ? 1 : 0.97,
+                    scale: sending || submitted ? 1 : 0.97,
                   }}
                   className={`group flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-medium transition-all duration-300 ${
                     submitted
                       ? "bg-emerald-400 text-black"
+                      : sending
+                        ? isLight
+                          ? "bg-neutral-300 text-neutral-600"
+                          : "bg-neutral-700 text-neutral-300"
                       : isLight
                         ? "bg-black text-white hover:bg-neutral-800"
                         : "bg-white text-black hover:bg-neutral-200"
@@ -592,9 +624,11 @@ export default function Contact({ isLight }: ContactProps) {
                 >
                   {submitted ? (
                     <>
-                      Message ready
+                      Message sent
                       <Check size={16} />
                     </>
+                  ) : sending ? (
+                    "Sending…"
                   ) : (
                     <>
                       Send message
@@ -606,6 +640,20 @@ export default function Contact({ isLight }: ContactProps) {
                   )}
                 </motion.button>
               </div>
+              {(submitError || submitted) && (
+                <p
+                  role={submitError ? "alert" : "status"}
+                  className={`mt-4 text-sm ${
+                    submitError
+                      ? "text-red-500"
+                      : isLight
+                        ? "text-emerald-700"
+                        : "text-emerald-400"
+                  }`}
+                >
+                  {submitError ?? "Thanks, your message has been sent."}
+                </p>
+              )}
             </form>
           </div>
         </motion.div>

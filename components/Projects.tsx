@@ -86,7 +86,7 @@ export default function Projects({ isLight }: ProjectsProps) {
   return (
     <section
       id="projects"
-      className={`relative overflow-hidden px-6 py-32 md:px-10 md:py-40 lg:px-16 ${
+      className={`relative overflow-hidden px-5 py-24 sm:px-6 sm:py-28 md:px-10 md:py-36 lg:px-16 lg:py-40 ${
         isLight ? "text-neutral-950" : "text-white"
       }`}
     >
@@ -101,7 +101,7 @@ export default function Projects({ isLight }: ProjectsProps) {
         >
           <div
             className={`mb-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] ${
-              isLight ? "text-neutral-500" : "text-neutral-500"
+              isLight ? "text-neutral-700" : "text-neutral-300"
             }`}
           >
             <span
@@ -115,14 +115,14 @@ export default function Projects({ isLight }: ProjectsProps) {
 
           <div className="grid gap-10 lg:grid-cols-[1fr_0.45fr] lg:items-end">
             <h2
-              className={`max-w-5xl text-6xl font-medium leading-[0.9] tracking-[-0.055em] md:text-8xl lg:text-[8rem] ${
+              className={`max-w-5xl text-[clamp(3.25rem,11vw,8rem)] font-medium leading-[0.9] tracking-[-0.055em] md:text-8xl lg:text-[8rem] ${
                 isLight ? "text-neutral-950" : "text-white"
               }`}
             >
               Selected
               <br />
               <span
-                className={isLight ? "text-neutral-300" : "text-neutral-700"}
+                className={isLight ? "text-indigo-500" : "text-indigo-300"}
               >
                 work.
               </span>
@@ -130,10 +130,10 @@ export default function Projects({ isLight }: ProjectsProps) {
 
             <p
               className={`max-w-sm text-sm leading-7 md:text-base ${
-                isLight ? "text-neutral-500" : "text-neutral-500"
+                isLight ? "text-neutral-700" : "text-neutral-300"
               }`}
             >
-              A selection of systems, platforms and applications I've worked on
+              A selection of systems, platforms and applications I&apos;ve worked on
               across the full stack.
             </p>
           </div>
@@ -189,7 +189,7 @@ export default function Projects({ isLight }: ProjectsProps) {
 
                       <span
                         className={`text-sm transition-colors duration-300 ${
-                          isLight ? "text-neutral-400" : "text-neutral-600"
+                          isLight ? "text-neutral-600" : "text-neutral-300"
                         }`}
                       >
                         {project.subtitle}
@@ -207,7 +207,7 @@ export default function Projects({ isLight }: ProjectsProps) {
                     >
                       <p
                         className={`max-w-2xl text-sm leading-7 md:text-base ${
-                          isLight ? "text-neutral-500" : "text-neutral-400"
+                          isLight ? "text-neutral-700" : "text-neutral-300"
                         }`}
                       >
                         {project.description}
@@ -218,7 +218,7 @@ export default function Projects({ isLight }: ProjectsProps) {
                           <span
                             key={technology}
                             className={`text-xs ${
-                              isLight ? "text-neutral-400" : "text-neutral-600"
+                              isLight ? "text-neutral-600" : "text-neutral-300"
                             }`}
                           >
                             {technology}
@@ -263,7 +263,7 @@ export default function Projects({ isLight }: ProjectsProps) {
         >
           <span
             className={`text-xs uppercase tracking-[0.2em] ${
-              isLight ? "text-neutral-400" : "text-neutral-600"
+              isLight ? "text-neutral-600" : "text-neutral-300"
             }`}
           >
             04 projects
@@ -271,7 +271,7 @@ export default function Projects({ isLight }: ProjectsProps) {
 
           <span
             className={`text-xs uppercase tracking-[0.2em] ${
-              isLight ? "text-neutral-400" : "text-neutral-600"
+              isLight ? "text-neutral-600" : "text-neutral-300"
             }`}
           >
             Full stack / 2025 — Present

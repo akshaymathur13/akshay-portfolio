@@ -84,7 +84,7 @@ export default function Footer({ isLight }: FooterProps) {
           CONTENT
       ===================================================== */}
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28 lg:px-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 md:px-10 md:py-28 lg:px-16">
         {/* ===================================================
             LARGE CLOSING STATEMENT
         =================================================== */}
@@ -109,7 +109,7 @@ export default function Footer({ isLight }: FooterProps) {
         >
           <div
             className={`mb-8 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] ${
-              isLight ? "text-neutral-400" : "text-neutral-600"
+              isLight ? "text-neutral-600" : "text-neutral-300"
             }`}
           >
             <span
@@ -123,14 +123,14 @@ export default function Footer({ isLight }: FooterProps) {
 
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <h2
-              className={`max-w-5xl text-5xl font-medium leading-[0.9] tracking-[-0.055em] md:text-7xl lg:text-[7rem] ${
+              className={`max-w-5xl text-[clamp(2.75rem,9vw,7rem)] font-medium leading-[0.9] tracking-[-0.055em] md:text-7xl lg:text-[7rem] ${
                 isLight ? "text-neutral-950" : "text-white"
               }`}
             >
               Thanks for
               <br />
               <span
-                className={isLight ? "text-neutral-300" : "text-neutral-700"}
+                className={isLight ? "text-indigo-500" : "text-indigo-300"}
               >
                 stopping by.
               </span>
@@ -205,7 +205,7 @@ export default function Footer({ isLight }: FooterProps) {
 
               <p
                 className={`mt-6 max-w-md text-sm leading-7 ${
-                  isLight ? "text-neutral-500" : "text-neutral-500"
+                  isLight ? "text-neutral-700" : "text-neutral-300"
                 }`}
               >
                 Software Engineer – Full Stack building scalable, reliable and
@@ -214,7 +214,7 @@ export default function Footer({ isLight }: FooterProps) {
 
               <a
                 href={`mailto:${email}`}
-                className={`group mt-7 inline-flex items-center gap-2 text-sm font-medium ${
+                className={`group mt-7 inline-flex max-w-full items-center gap-2 break-all text-sm font-medium ${
                   isLight ? "text-neutral-900" : "text-white"
                 }`}
               >
@@ -253,7 +253,7 @@ export default function Footer({ isLight }: FooterProps) {
             >
               <p
                 className={`text-[10px] uppercase tracking-[0.3em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Navigation
@@ -307,7 +307,7 @@ export default function Footer({ isLight }: FooterProps) {
             >
               <p
                 className={`text-[10px] uppercase tracking-[0.3em] ${
-                  isLight ? "text-neutral-400" : "text-neutral-600"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Connect
@@ -377,7 +377,7 @@ export default function Footer({ isLight }: FooterProps) {
 
                 <span
                   className={`text-[10px] uppercase tracking-[0.2em] ${
-                    isLight ? "text-neutral-400" : "text-neutral-600"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   Open to opportunities
@@ -399,7 +399,7 @@ export default function Footer({ isLight }: FooterProps) {
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <p
               className={`text-[10px] uppercase tracking-[0.16em] ${
-                isLight ? "text-neutral-400" : "text-neutral-600"
+                isLight ? "text-neutral-600" : "text-neutral-300"
               }`}
             >
               © {currentYear} Akshay Mathur
@@ -407,7 +407,7 @@ export default function Footer({ isLight }: FooterProps) {
 
             <p
               className={`text-[10px] uppercase tracking-[0.16em] ${
-                isLight ? "text-neutral-300" : "text-neutral-700"
+                isLight ? "text-indigo-500" : "text-indigo-300"
               }`}
             >
               Designed &amp; built with Next.js

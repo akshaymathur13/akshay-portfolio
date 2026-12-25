@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 import TypingText from "@/components/TypingText";
 import About from "@/components/About";
@@ -192,7 +192,7 @@ function Background({ isLight }: { isLight: boolean }) {
 
       <div
         className={`absolute inset-0 transition-colors duration-1000 ${
-          isLight ? "bg-[#f6f6f4]" : "bg-[#050505]"
+          isLight ? "bg-[#f4f6ff]" : "bg-[#0b1020]"
         }`}
       />
 
@@ -202,7 +202,7 @@ function Background({ isLight }: { isLight: boolean }) {
 
       <motion.div
         className={`absolute -left-[15%] -top-[15%] h-[650px] w-[650px] rounded-full blur-[180px] ${
-          isLight ? "bg-violet-300/[0.10]" : "bg-violet-500/[0.055]"
+            isLight ? "bg-indigo-300/[0.16]" : "bg-indigo-500/[0.12]"
         }`}
         animate={{
           x: [0, 120, 50, -40, 0],
@@ -222,7 +222,7 @@ function Background({ isLight }: { isLight: boolean }) {
 
       <motion.div
         className={`absolute -right-[18%] top-[8%] h-[620px] w-[620px] rounded-full blur-[190px] ${
-          isLight ? "bg-blue-300/[0.08]" : "bg-blue-500/[0.045]"
+            isLight ? "bg-sky-300/[0.14]" : "bg-sky-500/[0.09]"
         }`}
         animate={{
           x: [0, -100, -150, -70, 0],
@@ -242,7 +242,7 @@ function Background({ isLight }: { isLight: boolean }) {
 
       <motion.div
         className={`absolute -bottom-[25%] left-[8%] h-[600px] w-[600px] rounded-full blur-[190px] ${
-          isLight ? "bg-purple-300/[0.065]" : "bg-purple-500/[0.035]"
+            isLight ? "bg-violet-300/[0.12]" : "bg-violet-500/[0.08]"
         }`}
         animate={{
           x: [0, 100, 150, 60, 0],
@@ -262,7 +262,7 @@ function Background({ isLight }: { isLight: boolean }) {
 
       <motion.div
         className={`absolute -bottom-[20%] -right-[10%] h-[520px] w-[520px] rounded-full blur-[180px] ${
-          isLight ? "bg-cyan-300/[0.05]" : "bg-cyan-500/[0.025]"
+            isLight ? "bg-cyan-300/[0.10]" : "bg-cyan-500/[0.06]"
         }`}
         animate={{
           x: [0, -100, -40, -120, 0],
@@ -410,6 +410,8 @@ function Navbar({
   isLight: boolean;
   setIsLight: (value: boolean) => void;
 }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <motion.header
       initial={{
@@ -426,10 +428,10 @@ function Navbar({
       className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 md:px-8 md:pt-6 lg:px-12"
     >
       <nav
-        className={`mx-auto flex h-[58px] max-w-7xl items-center justify-between rounded-full border px-4 shadow-sm backdrop-blur-2xl transition-all duration-500 md:px-5 ${
+        className={`relative mx-auto flex h-[58px] max-w-7xl items-center justify-between rounded-full border px-4 shadow-sm backdrop-blur-2xl transition-all duration-500 md:px-5 ${
           isLight
-            ? "border-black/[0.08] bg-white/65 shadow-black/[0.03]"
-            : "border-white/[0.08] bg-black/45 shadow-black/20"
+            ? "border-indigo-200/80 bg-white/80 shadow-indigo-950/[0.06]"
+            : "border-indigo-300/15 bg-[#11182a]/85 shadow-black/30"
         }`}
       >
         {/* =====================================================
@@ -446,8 +448,8 @@ function Navbar({
           <span
             className={`transition-colors ${
               isLight
-                ? "text-black/30 group-hover:text-black/60"
-                : "text-white/30 group-hover:text-white/60"
+                ? "text-indigo-700 group-hover:text-indigo-900"
+                : "text-indigo-300 group-hover:text-indigo-100"
             }`}
           >
             .
@@ -461,16 +463,16 @@ function Navbar({
         <div
           className={`hidden items-center gap-1 rounded-full border p-1 md:flex ${
             isLight
-              ? "border-black/[0.06] bg-black/[0.025]"
-              : "border-white/[0.06] bg-white/[0.025]"
+              ? "border-indigo-200/70 bg-indigo-50/70"
+              : "border-indigo-300/10 bg-white/[0.04]"
           }`}
         >
           <a
             href="#home"
             className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${
               isLight
-                ? "text-black/45 hover:bg-black/[0.05] hover:text-black"
-                : "text-white/45 hover:bg-white/[0.06] hover:text-white"
+                ? "text-neutral-700 hover:bg-indigo-500/[0.08] hover:text-indigo-950"
+                : "text-neutral-300 hover:bg-indigo-400/[0.12] hover:text-white"
             }`}
           >
             Home
@@ -480,8 +482,8 @@ function Navbar({
             href="#about"
             className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${
               isLight
-                ? "text-black/45 hover:bg-black/[0.05] hover:text-black"
-                : "text-white/45 hover:bg-white/[0.06] hover:text-white"
+                ? "text-neutral-700 hover:bg-indigo-500/[0.08] hover:text-indigo-950"
+                : "text-neutral-300 hover:bg-indigo-400/[0.12] hover:text-white"
             }`}
           >
             About
@@ -491,8 +493,8 @@ function Navbar({
             href="#projects"
             className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${
               isLight
-                ? "text-black/45 hover:bg-black/[0.05] hover:text-black"
-                : "text-white/45 hover:bg-white/[0.06] hover:text-white"
+                ? "text-neutral-700 hover:bg-indigo-500/[0.08] hover:text-indigo-950"
+                : "text-neutral-300 hover:bg-indigo-400/[0.12] hover:text-white"
             }`}
           >
             Projects
@@ -502,8 +504,8 @@ function Navbar({
             href="#experience"
             className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${
               isLight
-                ? "text-black/45 hover:bg-black/[0.05] hover:text-black"
-                : "text-white/45 hover:bg-white/[0.06] hover:text-white"
+                ? "text-neutral-700 hover:bg-indigo-500/[0.08] hover:text-indigo-950"
+                : "text-neutral-300 hover:bg-indigo-400/[0.12] hover:text-white"
             }`}
           >
             Experience
@@ -513,13 +515,28 @@ function Navbar({
             href="#contact"
             className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${
               isLight
-                ? "text-black/45 hover:bg-black/[0.05] hover:text-black"
-                : "text-white/45 hover:bg-white/[0.06] hover:text-white"
+                ? "text-neutral-700 hover:bg-indigo-500/[0.08] hover:text-indigo-950"
+                : "text-neutral-300 hover:bg-indigo-400/[0.12] hover:text-white"
             }`}
           >
             Contact
           </a>
         </div>
+
+        <button
+          type="button"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors md:hidden ${
+            isLight
+              ? "border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50"
+              : "border-indigo-300/20 bg-indigo-400/[0.08] text-indigo-200 hover:bg-indigo-400/[0.14]"
+          }`}
+        >
+          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
 
         {/* =====================================================
             THEME BUTTON
@@ -531,8 +548,8 @@ function Navbar({
           onClick={() => setIsLight(!isLight)}
           className={`flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-xl transition-all duration-300 ${
             isLight
-              ? "border-black/[0.08] bg-black/[0.025] text-black/65 hover:bg-black/[0.06]"
-              : "border-white/[0.08] bg-white/[0.04] text-white/65 hover:bg-white/[0.08]"
+              ? "border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50"
+              : "border-indigo-300/20 bg-indigo-400/[0.08] text-indigo-200 hover:bg-indigo-400/[0.14]"
           }`}
         >
           <motion.div
@@ -554,6 +571,38 @@ function Navbar({
             {isLight ? <Sun size={18} /> : <Moon size={18} />}
           </motion.div>
         </button>
+
+        {mobileMenuOpen && (
+          <div
+            id="mobile-navigation"
+            className={`absolute left-0 right-0 top-full mt-3 rounded-2xl border p-2 shadow-xl backdrop-blur-2xl md:hidden ${
+              isLight
+                ? "border-indigo-200 bg-white/95 shadow-indigo-950/10"
+                : "border-indigo-300/15 bg-[#11182a]/95 shadow-black/30"
+            }`}
+          >
+            {[
+              ["Home", "#home"],
+              ["About", "#about"],
+              ["Projects", "#projects"],
+              ["Experience", "#experience"],
+              ["Contact", "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                  isLight
+                    ? "text-neutral-700 hover:bg-indigo-50 hover:text-indigo-950"
+                    : "text-neutral-200 hover:bg-indigo-400/10 hover:text-white"
+                }`}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
     </motion.header>
   );
@@ -564,13 +613,13 @@ function Navbar({
 ========================================================= */
 
 export default function Home() {
-  const [isLight, setIsLight] = useState(true);
+  const [isLight, setIsLight] = useState(false);
 
   return (
     <main
       id="home"
       className={`relative min-h-screen overflow-hidden transition-colors duration-700 ${
-        isLight ? "bg-[#f6f6f4] text-black" : "bg-[#050505] text-white"
+        isLight ? "bg-[#f4f6ff] text-neutral-950" : "bg-[#0b1020] text-white"
       }`}
     >
       {/* =====================================================
@@ -633,7 +682,7 @@ export default function Home() {
 
               <span
                 className={`text-[10px] font-medium uppercase tracking-[0.3em] md:text-xs ${
-                  isLight ? "text-black/45" : "text-white/45"
+                  isLight ? "text-indigo-800" : "text-indigo-200"
                 }`}
               >
                 Available for opportunities
@@ -655,7 +704,7 @@ export default function Home() {
                 duration: 0.5,
               }}
               className={`mb-5 text-xs font-medium uppercase tracking-[0.4em] md:text-sm ${
-                isLight ? "text-black/40" : "text-white/40"
+                isLight ? "text-neutral-700" : "text-neutral-300"
               }`}
             >
               <TypingText text="HELLO, I'M" speed={75} delay={500} />
@@ -677,7 +726,7 @@ export default function Home() {
                 cursor={false}
               />
 
-              <span className={isLight ? "text-black/20" : "text-white/25"}>
+              <span className={isLight ? "text-indigo-500" : "text-indigo-300"}>
                 .
               </span>
             </h1>
@@ -700,7 +749,7 @@ export default function Home() {
 
             <div
               className={`mt-7 min-h-14 max-w-2xl text-sm leading-7 md:min-h-16 md:text-lg ${
-                isLight ? "text-black/45" : "text-white/40"
+                isLight ? "text-neutral-700" : "text-neutral-300"
               }`}
             >
               <TypingText
@@ -752,8 +801,8 @@ export default function Home() {
                 href="#contact"
                 className={`flex items-center justify-center rounded-full border px-7 py-3.5 text-sm font-medium backdrop-blur-md transition-all duration-300 ${
                   isLight
-                    ? "border-black/10 bg-black/[0.03] text-black/70 hover:bg-black/[0.07]"
-                    : "border-white/10 bg-white/[0.05] text-white/80 hover:border-white/20 hover:bg-white/10 hover:text-white"
+                ? "border-indigo-200 bg-white/70 text-indigo-800 hover:border-indigo-300 hover:bg-indigo-50"
+                : "border-indigo-300/20 bg-indigo-400/[0.06] text-indigo-100 hover:border-indigo-300/40 hover:bg-indigo-400/[0.12] hover:text-white"
                 }`}
               >
                 Let&apos;s talk
@@ -776,7 +825,7 @@ export default function Home() {
                 delay: 1.3,
               }}
               className={`mt-20 flex flex-col items-center gap-3 md:mt-24 ${
-                isLight ? "text-black/30" : "text-white/25"
+                isLight ? "text-neutral-600" : "text-neutral-300"
               }`}
             >
               <span className="text-[10px] uppercase tracking-[0.35em]">
