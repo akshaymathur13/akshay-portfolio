@@ -19,6 +19,10 @@ If **App passwords** is unavailable, the account may be managed by an organizati
 
 For local development, copy `.env.example` to `.env.local` and replace the example Gmail and app password with your values. In Vercel, open the project settings, add the same variables under **Environment Variables**, and select the environments you use. Redeploy after saving them. Never commit `.env.local` or share the app password.
 
+## Social profile links
+
+Set `NEXT_PUBLIC_GITHUB_URL` and `NEXT_PUBLIC_LINKEDIN_URL` in `.env.local` and in Vercel's **Environment Variables**. Use the full public profile URLs. The footer only shows each social button when its URL is configured. Redeploy after changing Vercel variables.
+
 ## Getting Started
 
 First, run the development server:

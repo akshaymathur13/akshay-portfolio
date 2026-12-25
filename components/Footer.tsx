@@ -9,6 +9,8 @@ type FooterProps = {
 };
 
 const email = "akshaymathur2003@gmail.com";
+const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL;
+const linkedInUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL;
 
 const navigation = [
   ["Home", "#home"],
@@ -148,7 +150,7 @@ export default function Footer({ isLight }: FooterProps) {
               className={`group flex h-16 w-16 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                 isLight
                   ? "border-black/10 text-neutral-500 hover:border-black/20 hover:text-neutral-950"
-                  : "border-white/10 text-neutral-500 hover:border-white/20 hover:text-white"
+                  : "border-white/10 text-neutral-300 hover:border-white/20 hover:text-white"
               }`}
               aria-label="Back to top"
             >
@@ -267,7 +269,7 @@ export default function Footer({ isLight }: FooterProps) {
                     className={`group flex items-center gap-2 text-sm transition-all duration-300 hover:translate-x-1 ${
                       isLight
                         ? "text-neutral-500 hover:text-neutral-950"
-                        : "text-neutral-500 hover:text-white"
+                        : "text-neutral-300 hover:text-white"
                     }`}
                   >
                     <span>{label}</span>
@@ -315,48 +317,52 @@ export default function Footer({ isLight }: FooterProps) {
 
               <div className="mt-6 flex gap-3">
                 {/* GitHub */}
-                <motion.a
-                  href="YOUR_GITHUB_URL"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  whileHover={{
-                    y: -4,
-                    rotate: -3,
-                  }}
-                  whileTap={{
-                    scale: 0.94,
-                  }}
-                  className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 ${
-                    isLight
-                      ? "border-black/10 text-neutral-500 hover:border-black/20 hover:bg-black/[0.03] hover:text-neutral-950"
-                      : "border-white/10 text-neutral-500 hover:border-white/20 hover:bg-white/[0.03] hover:text-white"
-                  }`}
-                >
-                  <FaGithub className="h-[18px] w-[18px]" />
-                </motion.a>
+                {githubUrl && (
+                  <motion.a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    whileHover={{
+                      y: -4,
+                      rotate: -3,
+                    }}
+                    whileTap={{
+                      scale: 0.94,
+                    }}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 ${
+                      isLight
+                        ? "border-black/10 text-neutral-500 hover:border-black/20 hover:bg-black/[0.03] hover:text-neutral-950"
+                        : "border-white/10 text-neutral-300 hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
+                    }`}
+                  >
+                    <FaGithub className="h-[18px] w-[18px]" />
+                  </motion.a>
+                )}
 
                 {/* LinkedIn */}
-                <motion.a
-                  href="YOUR_LINKEDIN_URL"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  whileHover={{
-                    y: -4,
-                    rotate: 3,
-                  }}
-                  whileTap={{
-                    scale: 0.94,
-                  }}
-                  className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 ${
-                    isLight
-                      ? "border-black/10 text-neutral-500 hover:border-black/20 hover:bg-black/[0.03] hover:text-neutral-950"
-                      : "border-white/10 text-neutral-500 hover:border-white/20 hover:bg-white/[0.03] hover:text-white"
-                  }`}
-                >
-                  <FaLinkedinIn className="h-[17px] w-[17px]" />
-                </motion.a>
+                {linkedInUrl && (
+                  <motion.a
+                    href={linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    whileHover={{
+                      y: -4,
+                      rotate: 3,
+                    }}
+                    whileTap={{
+                      scale: 0.94,
+                    }}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 ${
+                      isLight
+                        ? "border-black/10 text-neutral-500 hover:border-black/20 hover:bg-black/[0.03] hover:text-neutral-950"
+                        : "border-white/10 text-neutral-300 hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
+                    }`}
+                  >
+                    <FaLinkedinIn className="h-[17px] w-[17px]" />
+                  </motion.a>
+                )}
               </div>
 
               <div className="mt-7 flex items-center gap-3">
@@ -419,7 +425,7 @@ export default function Footer({ isLight }: FooterProps) {
               className={`group flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] transition-colors ${
                 isLight
                   ? "text-neutral-400 hover:text-neutral-950"
-                  : "text-neutral-600 hover:text-white"
+                  : "text-neutral-300 hover:text-white"
               }`}
             >
               Back to top
