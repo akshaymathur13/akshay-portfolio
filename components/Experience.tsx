@@ -310,7 +310,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
               <p
                 className={`mt-2 text-[10px] uppercase tracking-[0.25em] ${
-                  isLight ? "text-neutral-400" : "text-white/25"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 Present
@@ -326,7 +326,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
               <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
                 <div
                   className={`flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] ${
-                    isLight ? "text-neutral-400" : "text-neutral-500"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   <CalendarDays size={13} strokeWidth={1.5} />
@@ -335,7 +335,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
 
                 <div
                   className={`flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] ${
-                    isLight ? "text-neutral-400" : "text-neutral-500"
+                    isLight ? "text-neutral-600" : "text-neutral-300"
                   }`}
                 >
                   <MapPin size={13} strokeWidth={1.5} />
@@ -388,7 +388,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                     className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border md:flex ${
                       isLight
                         ? "border-black/10 text-neutral-400"
-                        : "border-white/10 text-neutral-500"
+                        : "border-white/10 text-neutral-300"
                     }`}
                   >
                     <ArrowUpRight size={19} strokeWidth={1.3} />
@@ -453,7 +453,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                                   : "text-white"
                                 : isLight
                                   ? "text-neutral-300"
-                                  : "text-neutral-700"
+                                  : "text-neutral-400"
                             }`}
                           >
                             {String(index + 1).padStart(2, "0")}
@@ -493,7 +493,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                                   : "text-white/75"
                                 : isLight
                                   ? "text-neutral-500"
-                                  : "text-white/45"
+                                  : "text-neutral-400"
                             }`}
                           >
                             {highlight}
@@ -557,7 +557,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                       className={`rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ${
                         isLight
                           ? "border-black/10 bg-black/[0.015] text-neutral-500 hover:border-black/20 hover:bg-black/[0.04] hover:text-neutral-950"
-                          : "border-white/[0.08] bg-white/[0.02] text-white/40 hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-white/70"
+                          : "border-white/[0.12] bg-white/[0.04] text-neutral-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
                       }`}
                     >
                       {technology}

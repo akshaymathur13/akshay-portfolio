@@ -299,8 +299,8 @@ export default function Contact({ isLight }: ContactProps) {
                   copied === "email"
                     ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-400"
                     : isLight
-                      ? "border-black/10 text-neutral-400 hover:border-black/20 hover:text-neutral-950"
-                      : "border-white/10 text-neutral-500 hover:border-white/20 hover:text-white"
+                      ? "border-black/10 text-neutral-600 hover:border-black/20 hover:text-neutral-950"
+                      : "border-white/10 text-neutral-300 hover:border-white/20 hover:text-white"
                 }`}
               >
                 {copied === "email" ? <Check size={15} /> : <Copy size={15} />}
@@ -352,8 +352,8 @@ export default function Contact({ isLight }: ContactProps) {
                   copied === "phone"
                     ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-400"
                     : isLight
-                      ? "border-black/10 text-neutral-400 hover:border-black/20 hover:text-neutral-950"
-                      : "border-white/10 text-neutral-500 hover:border-white/20 hover:text-white"
+                      ? "border-black/10 text-neutral-600 hover:border-black/20 hover:text-neutral-950"
+                      : "border-white/10 text-neutral-300 hover:border-white/20 hover:text-white"
                 }`}
               >
                 {copied === "phone" ? <Check size={15} /> : <Copy size={15} />}
@@ -461,8 +461,8 @@ export default function Contact({ isLight }: ContactProps) {
                         ? "text-neutral-950"
                         : "text-white"
                       : isLight
-                        ? "text-neutral-400"
-                        : "text-neutral-600"
+                        ? "text-neutral-600"
+                        : "text-neutral-300"
                   }`}
                 >
                   01 / Name
@@ -479,8 +479,8 @@ export default function Contact({ isLight }: ContactProps) {
                   onBlur={() => setFocusedField(null)}
                   className={`w-full bg-transparent text-lg outline-none transition-all duration-300 md:text-xl ${
                     isLight
-                      ? "text-neutral-950 placeholder:text-black/20"
-                      : "text-white placeholder:text-white/20"
+                      ? "text-neutral-950 placeholder:text-neutral-500"
+                      : "text-white placeholder:text-neutral-400"
                   }`}
                 />
 
@@ -509,8 +509,8 @@ export default function Contact({ isLight }: ContactProps) {
                         ? "text-neutral-950"
                         : "text-white"
                       : isLight
-                        ? "text-neutral-400"
-                        : "text-neutral-600"
+                        ? "text-neutral-600"
+                        : "text-neutral-300"
                   }`}
                 >
                   02 / Email
@@ -527,8 +527,8 @@ export default function Contact({ isLight }: ContactProps) {
                   onBlur={() => setFocusedField(null)}
                   className={`w-full bg-transparent text-lg outline-none transition-all duration-300 md:text-xl ${
                     isLight
-                      ? "text-neutral-950 placeholder:text-black/20"
-                      : "text-white placeholder:text-white/20"
+                      ? "text-neutral-950 placeholder:text-neutral-500"
+                      : "text-white placeholder:text-neutral-400"
                   }`}
                 />
 
@@ -557,8 +557,8 @@ export default function Contact({ isLight }: ContactProps) {
                         ? "text-neutral-950"
                         : "text-white"
                       : isLight
-                        ? "text-neutral-400"
-                        : "text-neutral-600"
+                        ? "text-neutral-600"
+                        : "text-neutral-300"
                   }`}
                 >
                   03 / Message
@@ -575,8 +575,8 @@ export default function Contact({ isLight }: ContactProps) {
                   onBlur={() => setFocusedField(null)}
                   className={`w-full resize-none bg-transparent text-lg leading-8 outline-none transition-all duration-300 md:text-xl ${
                     isLight
-                      ? "text-neutral-950 placeholder:text-black/20"
-                      : "text-white placeholder:text-white/20"
+                      ? "text-neutral-950 placeholder:text-neutral-500"
+                      : "text-white placeholder:text-neutral-400"
                   }`}
                 />
 

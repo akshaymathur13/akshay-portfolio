@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -82,6 +82,44 @@ const reveal = {
 
 export default function Projects({ isLight }: ProjectsProps) {
   const [activeProject, setActiveProject] = useState(0);
+  const projectListRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const projectList = projectListRef.current;
+    if (!projectList || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const enteringProjects = entries.filter((entry) => entry.isIntersecting);
+        if (enteringProjects.length === 0) return;
+
+        const viewportCenter = window.innerHeight / 2;
+        const mostCentered = enteringProjects.reduce((closest, entry) => {
+          const distance = Math.abs(
+            entry.boundingClientRect.top +
+              entry.boundingClientRect.height / 2 -
+              viewportCenter,
+          );
+          const closestDistance = Math.abs(
+            closest.boundingClientRect.top +
+              closest.boundingClientRect.height / 2 -
+              viewportCenter,
+          );
+          return distance < closestDistance ? entry : closest;
+        });
+
+        const index = Number(mostCentered.target.getAttribute("data-project-index"));
+        if (Number.isInteger(index)) setActiveProject(index);
+      },
+      { rootMargin: "-30% 0px -30% 0px", threshold: 0 },
+    );
+
+    projectList
+      .querySelectorAll<HTMLElement>("[data-project-index]")
+      .forEach((project) => observer.observe(project));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -141,6 +179,7 @@ export default function Projects({ isLight }: ProjectsProps) {
 
         {/* PROJECT LIST */}
         <div
+          ref={projectListRef}
           className={`border-t ${
             isLight ? "border-black/10" : "border-white/[0.08]"
           }`}
@@ -149,14 +188,26 @@ export default function Projects({ isLight }: ProjectsProps) {
             const isActive = activeProject === index;
 
             return (
-              <motion.div
+              <motion.button
+                type="button"
                 key={project.number}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
                 variants={reveal}
                 onMouseEnter={() => setActiveProject(index)}
-                className={`group cursor-default border-b transition-all duration-500 ${
+                onFocus={() => setActiveProject(index)}
+                onClick={() => setActiveProject(index)}
+                data-project-index={index}
+                aria-expanded={isActive}
+                aria-controls={`project-details-${index}`}
+                className={`group w-full cursor-pointer border-b bg-transparent text-left transition-all duration-500 ${
+                  isActive
+                    ? isLight
+                      ? "bg-gradient-to-r from-indigo-50 to-white ring-1 ring-inset ring-indigo-200/80"
+                      : "bg-gradient-to-r from-indigo-500/[0.14] to-cyan-400/[0.04] ring-1 ring-inset ring-indigo-300/20"
+                    : "hover:bg-white/[0.025]"
+                } ${
                   isLight ? "border-black/10" : "border-white/[0.08]"
                 }`}
               >
@@ -169,8 +220,8 @@ export default function Projects({ isLight }: ProjectsProps) {
                           ? "text-neutral-950"
                           : "text-white"
                         : isLight
-                          ? "text-neutral-300"
-                          : "text-neutral-700"
+                          ? "text-neutral-500"
+                          : "text-neutral-400"
                     }`}
                   >
                     {project.number}
@@ -203,6 +254,7 @@ export default function Projects({ isLight }: ProjectsProps) {
                         opacity: isActive ? 1 : 0,
                         marginTop: isActive ? 24 : 0,
                       }}
+                      id={`project-details-${index}`}
                       className="overflow-hidden"
                     >
                       <p
@@ -238,17 +290,17 @@ export default function Projects({ isLight }: ProjectsProps) {
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                       isActive
                         ? isLight
-                          ? "border-black/20 bg-black text-white"
-                          : "border-white/20 bg-white text-black"
+                          ? "border-indigo-600 bg-indigo-600 text-white"
+                          : "border-indigo-300/30 bg-indigo-300 text-indigo-950"
                         : isLight
                           ? "border-black/10 text-neutral-400"
-                          : "border-white/10 text-neutral-600"
+                          : "border-white/10 text-neutral-300"
                     }`}
                   >
                     <ArrowUpRight size={17} strokeWidth={1.4} />
                   </motion.div>
                 </div>
-              </motion.div>
+              </motion.button>
             );
           })}
         </div>

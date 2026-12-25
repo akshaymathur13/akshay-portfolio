@@ -455,10 +455,22 @@ export default function About({ isLight }: AboutProps) {
                 const active = activeEngineering === index;
 
                 return (
-                  <motion.div
+                  <motion.button
+                    type="button"
                     key={item.title}
                     onMouseEnter={() => setActiveEngineering(index)}
-                    className={`group cursor-default border-b py-10 transition-all duration-500 md:py-12 ${
+                    onFocus={() => setActiveEngineering(index)}
+                    onClick={() => setActiveEngineering(index)}
+                    onViewportEnter={() => setActiveEngineering(index)}
+                    viewport={{ amount: 0.5, once: false }}
+                    aria-pressed={active}
+                    className={`group w-full cursor-pointer border-b bg-transparent px-3 py-8 text-left transition-all duration-300 sm:py-10 md:py-12 ${
+                      active
+                        ? isLight
+                          ? "bg-indigo-50/80"
+                          : "bg-indigo-400/[0.07]"
+                        : "hover:bg-white/[0.025]"
+                    } ${
                       isLight ? "border-black/10" : "border-white/[0.08]"
                     }`}
                   >
@@ -470,8 +482,8 @@ export default function About({ isLight }: AboutProps) {
                               ? "text-neutral-950"
                               : "text-white"
                             : isLight
-                              ? "text-neutral-300"
-                              : "text-neutral-700"
+                              ? "text-neutral-500"
+                              : "text-neutral-400"
                         }`}
                       >
                         {item.number}
@@ -494,8 +506,8 @@ export default function About({ isLight }: AboutProps) {
                                   ? "text-neutral-950"
                                   : "text-white"
                                 : isLight
-                                  ? "text-neutral-400"
-                                  : "text-neutral-600"
+                                  ? "text-neutral-500"
+                                  : "text-neutral-400"
                             }
                           />
                         </motion.div>
@@ -508,7 +520,7 @@ export default function About({ isLight }: AboutProps) {
                                 : "text-white"
                               : isLight
                                 ? "text-neutral-500"
-                                : "text-neutral-500"
+                                : "text-neutral-400"
                           }`}
                         >
                           {item.title}
@@ -523,8 +535,8 @@ export default function About({ isLight }: AboutProps) {
                                 ? "text-neutral-600"
                                 : "text-neutral-300"
                               : isLight
-                                ? "text-neutral-400"
-                                : "text-neutral-600"
+                                ? "text-neutral-500"
+                                : "text-neutral-400"
                           }`}
                         >
                           {item.description}
@@ -540,8 +552,8 @@ export default function About({ isLight }: AboutProps) {
                                     ? "text-neutral-700"
                                     : "text-neutral-300"
                                   : isLight
-                                    ? "text-neutral-400"
-                                    : "text-neutral-600"
+                                    ? "text-neutral-500"
+                                    : "text-neutral-400"
                               }`}
                             >
                               {skill}
@@ -560,7 +572,7 @@ export default function About({ isLight }: AboutProps) {
                         } ${isLight ? "text-neutral-950" : "text-white"}`}
                       />
                     </div>
-                  </motion.div>
+                  </motion.button>
                 );
               })}
             </div>
@@ -796,8 +808,8 @@ export default function About({ isLight }: AboutProps) {
                   key={tool}
                   className={`text-sm transition-colors duration-300 ${
                     isLight
-                      ? "text-neutral-400 hover:text-neutral-950"
-                      : "text-neutral-600 hover:text-white"
+                      ? "text-neutral-600 hover:text-neutral-950"
+                      : "text-neutral-300 hover:text-white"
                   }`}
                 >
                   {tool}
@@ -830,7 +842,7 @@ export default function About({ isLight }: AboutProps) {
 
               <h3
                 className={`max-w-5xl text-4xl font-light leading-tight tracking-[-0.04em] md:text-6xl ${
-                  isLight ? "text-neutral-400" : "text-neutral-500"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 From interface to infrastructure,
@@ -850,7 +862,7 @@ export default function About({ isLight }: AboutProps) {
               className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border ${
                 isLight
                   ? "border-black/10 text-neutral-500"
-                  : "border-white/10 text-neutral-500"
+                  : "border-white/10 text-neutral-300"
               }`}
             >
               <ArrowDownRight size={20} strokeWidth={1.3} />
