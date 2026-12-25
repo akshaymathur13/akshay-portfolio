@@ -218,7 +218,7 @@ export default function About({ isLight }: AboutProps) {
             <div className="mt-10 grid gap-8 md:grid-cols-2">
               <p
                 className={`max-w-xl text-base leading-8 md:text-lg ${
-                  isLight ? "text-neutral-600" : "text-neutral-400"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 I’m a Software Engineer – Full Stack (MERN) at Sileo
@@ -229,7 +229,7 @@ export default function About({ isLight }: AboutProps) {
 
               <p
                 className={`max-w-xl text-base leading-8 md:text-lg ${
-                  isLight ? "text-neutral-600" : "text-neutral-400"
+                  isLight ? "text-neutral-600" : "text-neutral-300"
                 }`}
               >
                 My work spans responsive interfaces, reusable components, secure
@@ -381,7 +381,7 @@ export default function About({ isLight }: AboutProps) {
                 className={`group flex cursor-default items-center gap-3 rounded-full border px-5 py-3 transition-all duration-300 ${
                   isLight
                     ? "border-black/10 bg-white/40 text-neutral-600 hover:border-black/25 hover:bg-white hover:text-neutral-950"
-                    : "border-white/[0.09] bg-white/[0.025] text-neutral-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
+                    : "border-white/[0.09] bg-white/[0.025] text-neutral-300 hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
                 }`}
               >
                 <span
@@ -483,7 +483,7 @@ export default function About({ isLight }: AboutProps) {
                               : "text-white"
                             : isLight
                               ? "text-neutral-500"
-                              : "text-neutral-400"
+                              : "text-neutral-300"
                         }`}
                       >
                         {item.number}
@@ -507,7 +507,7 @@ export default function About({ isLight }: AboutProps) {
                                   : "text-white"
                                 : isLight
                                   ? "text-neutral-500"
-                                  : "text-neutral-400"
+                                  : "text-neutral-300"
                             }
                           />
                         </motion.div>
@@ -520,7 +520,7 @@ export default function About({ isLight }: AboutProps) {
                                 : "text-white"
                               : isLight
                                 ? "text-neutral-500"
-                                : "text-neutral-400"
+                                : "text-neutral-300"
                           }`}
                         >
                           {item.title}
@@ -536,7 +536,7 @@ export default function About({ isLight }: AboutProps) {
                                 : "text-neutral-300"
                               : isLight
                                 ? "text-neutral-500"
-                                : "text-neutral-400"
+                                : "text-neutral-300"
                           }`}
                         >
                           {item.description}
@@ -553,7 +553,7 @@ export default function About({ isLight }: AboutProps) {
                                     : "text-neutral-300"
                                   : isLight
                                     ? "text-neutral-500"
-                                    : "text-neutral-400"
+                                    : "text-neutral-300"
                               }`}
                             >
                               {skill}
@@ -649,7 +649,7 @@ export default function About({ isLight }: AboutProps) {
 
                     <p
                       className={`mt-2 text-sm ${
-                        isLight ? "text-neutral-600" : "text-neutral-400"
+                        isLight ? "text-neutral-600" : "text-neutral-300"
                       }`}
                     >
                       11/2020 — 07/2024
@@ -685,7 +685,7 @@ export default function About({ isLight }: AboutProps) {
 
                     <p
                       className={`mt-2 text-sm ${
-                        isLight ? "text-neutral-600" : "text-neutral-400"
+                        isLight ? "text-neutral-600" : "text-neutral-300"
                       }`}
                     >
                       Lucknow, UP
@@ -740,9 +740,9 @@ export default function About({ isLight }: AboutProps) {
                   <motion.div
                     key={technology}
                     variants={reveal}
-                    whileHover="hover"
+                    whileHover={{ x: 6 }}
                     initial="initial"
-                    className={`group flex cursor-default items-center justify-between border-b py-5 ${
+                    className={`group flex cursor-default items-center justify-between border-b px-2 py-5 transition-colors duration-300 hover:bg-indigo-500/[0.06] sm:px-3 ${
                       isLight ? "border-black/10" : "border-white/[0.08]"
                     }`}
                   >
@@ -759,7 +759,7 @@ export default function About({ isLight }: AboutProps) {
                         className={`text-lg transition-transform duration-300 group-hover:translate-x-2 md:text-2xl ${
                           isLight
                             ? "text-neutral-700 group-hover:text-neutral-950"
-                            : "text-neutral-400 group-hover:text-white"
+                            : "text-neutral-200 group-hover:text-white"
                         }`}
                       >
                         {technology}

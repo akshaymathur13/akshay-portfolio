@@ -210,7 +210,7 @@ export default function Projects({ isLight }: ProjectsProps) {
                 data-project-index={index}
                 aria-expanded={isActive}
                 aria-controls={`project-details-${index}`}
-                className={`group w-full cursor-pointer border-b bg-transparent text-left transition-all duration-500 ${
+                className={`group w-full cursor-pointer border-b bg-transparent text-left transition-all duration-500 hover:ring-1 hover:ring-inset hover:ring-indigo-300/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300 ${
                   isActive
                     ? isLight
                       ? "bg-gradient-to-r from-indigo-50 to-white ring-1 ring-inset ring-indigo-200/80"
@@ -230,7 +230,7 @@ export default function Projects({ isLight }: ProjectsProps) {
                           : "text-white"
                         : isLight
                           ? "text-neutral-500"
-                          : "text-neutral-400"
+                          : "text-neutral-300"
                     }`}
                   >
                     {project.number}
@@ -274,16 +274,20 @@ export default function Projects({ isLight }: ProjectsProps) {
                         {project.description}
                       </p>
 
-                      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                      <div className="mt-6 flex flex-wrap gap-2.5">
                         {project.technologies.map((technology) => (
-                          <span
+                          <motion.span
                             key={technology}
-                            className={`text-xs ${
-                              isLight ? "text-neutral-600" : "text-neutral-300"
+                            whileHover={{ y: -3, scale: 1.04 }}
+                            transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                              isLight
+                                ? "border-indigo-200 bg-indigo-50 text-neutral-700 hover:border-indigo-400 hover:bg-indigo-100 hover:text-indigo-950"
+                                : "border-indigo-200/20 bg-indigo-300/[0.08] text-neutral-200 hover:border-indigo-200/50 hover:bg-indigo-300/[0.18] hover:text-white"
                             }`}
                           >
                             {technology}
-                          </span>
+                          </motion.span>
                         ))}
                       </div>
                     </motion.div>

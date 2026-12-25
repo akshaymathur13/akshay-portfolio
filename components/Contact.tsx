@@ -480,7 +480,7 @@ export default function Contact({ isLight }: ContactProps) {
                   className={`w-full bg-transparent text-lg outline-none transition-all duration-300 md:text-xl ${
                     isLight
                       ? "text-neutral-950 placeholder:text-neutral-500"
-                      : "text-white placeholder:text-neutral-400"
+                      : "text-white placeholder:text-neutral-300"
                   }`}
                 />
 
@@ -528,7 +528,7 @@ export default function Contact({ isLight }: ContactProps) {
                   className={`w-full bg-transparent text-lg outline-none transition-all duration-300 md:text-xl ${
                     isLight
                       ? "text-neutral-950 placeholder:text-neutral-500"
-                      : "text-white placeholder:text-neutral-400"
+                      : "text-white placeholder:text-neutral-300"
                   }`}
                 />
 
@@ -576,7 +576,7 @@ export default function Contact({ isLight }: ContactProps) {
                   className={`w-full resize-none bg-transparent text-lg leading-8 outline-none transition-all duration-300 md:text-xl ${
                     isLight
                       ? "text-neutral-950 placeholder:text-neutral-500"
-                      : "text-white placeholder:text-neutral-400"
+                      : "text-white placeholder:text-neutral-300"
                   }`}
                 />
 

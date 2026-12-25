@@ -302,7 +302,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
             <div>
               <span
                 className={`text-4xl font-medium tracking-[-0.05em] md:text-5xl ${
-                  isLight ? "text-neutral-800" : "text-white/70"
+                  isLight ? "text-neutral-800" : "text-white/90"
                 }`}
               >
                 {experience.year}
@@ -437,7 +437,11 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                         variants={highlightItem}
                         onMouseEnter={() => setActiveHighlight(index)}
                         onMouseLeave={() => setActiveHighlight(null)}
-                        className={`group/highlight relative border-b py-6 transition-all duration-300 ${
+                        onTouchStart={() => setActiveHighlight(index)}
+                        onClick={() => setActiveHighlight(index)}
+                        tabIndex={0}
+                        whileHover={{ x: 4 }}
+                        className={`group/highlight relative border-b px-3 py-6 transition-all duration-300 hover:bg-indigo-300/[0.09] focus-visible:bg-indigo-300/[0.1] ${
                           isLight
                             ? "border-black/[0.07]"
                             : "border-white/[0.06]"
@@ -453,7 +457,7 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                                   : "text-white"
                                 : isLight
                                   ? "text-neutral-300"
-                                  : "text-neutral-400"
+                                  : "text-neutral-200"
                             }`}
                           >
                             {String(index + 1).padStart(2, "0")}
@@ -490,10 +494,10 @@ export default function Experience({ isLight }: { isLight: boolean }) {
                               active
                                 ? isLight
                                   ? "text-neutral-800"
-                                  : "text-white/75"
+                                  : "text-white"
                                 : isLight
                                   ? "text-neutral-500"
-                                  : "text-neutral-400"
+                                  : "text-neutral-200"
                             }`}
                           >
                             {highlight}
